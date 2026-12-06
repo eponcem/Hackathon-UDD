@@ -1,0 +1,138 @@
+{
+  "project_name": "Gemelo Digital de Movilidad Urbana",
+  "city_name": "Talca",
+  "region": "Región del Maule, Chile",
+  "zone_title": "Talca · Varoli, Av. San Miguel y 8 Sur",
+  "zone_subtitle": "Microsimulación vehicular continua de 24 horas en Eclipse SUMO · Cruce Varoli, Subida Av. San Miguel y Eje 8 Sur",
+  "captured_date": "2026-12-05",
+  "captured_day_label": "05 de diciembre de 2026 (Red OpenStreetMap vigente)",
+  "demand_basis_note": "Día laboral continuo de 24 horas (00:00 a 24:00 hrs) modelado sobre la red vial real capturada el 05/12/2026. El apartado de Máximo tráfico del día se extrae automáticamente buscando el tramo con mayor congestión dentro de ese mismo día de 24 horas.",
+  "cover": {
+    "question": "¿Se puede despejar Varoli sin llevar el taco a 8 Sur?",
+    "focus_camera": "varoli",
+    "landmarks": ["varoli", "sanmiguel", "ochosur"]
+  },
+  "concessionaire": "Survías Maule-Ñuble S.A. (Ruta 5 Tramo Talca-Chillán)",
+  "institutions": "DGC-MOP · UOCT Maule · Ilustre Municipalidad de Talca",
+  "day_simulation": {
+    "duration_s": 1440,
+    "day_seconds_per_sim_sec": 60,
+    "full_day_frame_step": 2,
+    "peak_window_s": 180,
+    "peak_frame_step": 1,
+    "scale": 1.0
+  },
+  "files": {
+    "osm_json": "data/osm_talca_varoli.json",
+    "croma_cache": "data/croma_talca_cache.json",
+    "sumo_net": "sumo_sim/talca_actual.net.xml",
+    "sumo_cfg": "sumo_sim/talca_actual.sumocfg",
+    "sumo_trips": "sumo_sim/talca_demanda.trips.xml"
+  },
+  "map": {
+    "latitude_ref": -35.43,
+    "min_zoom": 13.4,
+    "max_zoom": 18.6,
+    "cameras": [
+      { "id": "overview", "label": "Vista general", "center": [-71.6308, -35.4352], "zoom": 14.85 },
+      { "id": "varoli", "label": "Cruce Varoli", "center": [-71.6370, -35.4320], "zoom": 16.5 },
+      { "id": "sanmiguel", "label": "Subida Av. San Miguel", "center": [-71.6288, -35.4342], "zoom": 15.8 },
+      { "id": "ochosur", "label": "Enlace 8 Sur", "center": [-71.6365, -35.4398], "zoom": 16.0 },
+      { "id": "circ30", "label": "Circunvalación 30 Ote.", "center": [-71.6245, -35.4355], "zoom": 15.6 }
+    ]
+  },
+  "monitoring_zones": {
+    "primary": {
+      "name": "Varoli / Av. San Miguel",
+      "corridor_keyword": "San Miguel",
+      "stroke": "rgba(17, 24, 39, 0.24)",
+      "fill": "rgba(17, 24, 39, 0.02)",
+      "bbox": {
+        "west": -71.6410,
+        "east": -71.6185,
+        "south": -35.4368,
+        "north": -35.4285
+      }
+    },
+    "secondary": {
+      "name": "Eje 8 Sur / Enlace R5",
+      "corridor_keyword": "8 Sur",
+      "stroke": "rgba(2, 132, 199, 0.26)",
+      "fill": "rgba(2, 132, 199, 0.02)",
+      "bbox": {
+        "west": -71.6415,
+        "east": -71.6200,
+        "south": -35.4445,
+        "north": -35.4368
+      }
+    }
+  },
+  "vehicle_labels": {
+    "car": "Auto particular",
+    "bus": "Bus urbano",
+    "truck": "Camión carga",
+    "bus_len_m": 10.8,
+    "truck_len_m": 13.5,
+    "car_len_m": 4.5
+  },
+  "scenario_slots": [
+    {
+      "id": "diario_sin_algoritmo",
+      "period": "diario",
+      "mode": "full_24h",
+      "has_algorithm": false,
+      "label": "Diario sin algoritmo (24 hrs)",
+      "description": "Recorrido completo de 24 horas (00:00 - 24:00 hrs) sin intervención algorítmica.",
+      "schedule_label": "Día completo · 00:00 - 24:00 hrs (Sin algoritmo)",
+      "start_clock_sec": 0,
+      "day_seconds_per_sim_sec": 60,
+      "scale": 1.0,
+      "duration_s": 1440,
+      "step": 2
+    },
+    {
+      "id": "diario_con_algoritmo",
+      "period": "diario",
+      "mode": "full_24h",
+      "has_algorithm": true,
+      "label": "Diario con algoritmo (24 hrs)",
+      "description": "Mismo día completo de 24 horas (00:00 - 24:00 hrs) aplicando el algoritmo del equipo.",
+      "schedule_label": "Día completo · 00:00 - 24:00 hrs (Con algoritmo)",
+      "start_clock_sec": 0,
+      "day_seconds_per_sim_sec": 60,
+      "scale": 1.0,
+      "duration_s": 1440,
+      "step": 2
+    },
+    {
+      "id": "maximo_sin_algoritmo",
+      "period": "maximo",
+      "mode": "peak_slice",
+      "derived_from": "diario_sin_algoritmo",
+      "has_algorithm": false,
+      "label": "Máximo tráfico del día sin algoritmo",
+      "description": "Momento de mayor congestión detectado automáticamente dentro del día de 24 horas sin algoritmo.",
+      "schedule_label": "Peak detectado automáticamente dentro del día 24 hrs",
+      "start_clock_sec": 0,
+      "day_seconds_per_sim_sec": 60,
+      "scale": 1.0,
+      "duration_s": 180,
+      "step": 1
+    },
+    {
+      "id": "maximo_con_algoritmo",
+      "period": "maximo",
+      "mode": "peak_slice",
+      "derived_from": "diario_con_algoritmo",
+      "has_algorithm": true,
+      "label": "Máximo tráfico del día con algoritmo",
+      "description": "Momento de mayor congestión detectado automáticamente dentro del día de 24 horas con el algoritmo del equipo.",
+      "schedule_label": "Peak detectado automáticamente del día 24 hrs con algoritmo",
+      "start_clock_sec": 0,
+      "day_seconds_per_sim_sec": 60,
+      "scale": 1.0,
+      "duration_s": 180,
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "fetched_at": "2026-12-05 19:02:32",
+  "source": "Croma API (https://api.croma.run) — Normativa nacional vigente aplicable a Talca / Ruta 5 Sur",
+  "region": "Talca, Región del Maule, Chile",
+  "concessionaire": "Survías Maule-Ñuble S.A. (Ruta 5 Tramo Talca-Chillán)",
+  "ley_chile": {
+    "concesiones": [
+      {
+        "id": "1190824",
+        "title": "ESTABLECE UN SITIO ELECTRÓNICO UNIFICADO DE TARIFAS Y PEAJES CORRESPONDIENTES AL USO DE DISTINTAS AUTOPISTAS Y CONSAGRA UN BENEFICIO PARA LOS USUARIOS",
+        "type": "Ley",
+        "number": "21547",
+        "status": "Vigente"
+      },
+      {
+        "id": "1215190",
+        "title": "MODIFICA LA LEY DE CONCESIONES DE OBRAS PÚBLICAS PARA ESTABLECER LA OBLIGACIÓN DE ADOPTAR MEDIDAS DE SEGURIDAD A LAS CONCESIONARIAS DE OBRAS PÚBLICAS VIALES",
+        "type": "Ley",
+        "number": "21750",
+        "status": "Vigente"
+      }
+    ],
+    "transito": [
+      {
+        "id": "1191007",
+        "title": "CREA UN SISTEMA DE TRATAMIENTO AUTOMATIZADO DE INFRACCIONES DEL TRÁNSITO Y MODIFICA LAS LEYES N° 18.287 Y N° 18.290",
+        "type": "Ley",
+        "number": "21549",
+        "status": "Vigente"
+      },
+      {
+        "id": "1212334",
+        "title": "MODIFICA LOS CUERPOS LEGALES QUE INDICA, ESTABLECIENDO COMO INHABILIDAD PARA OBTENER UNA LICENCIA DE CONDUCIR PROFESIONAL EL HABER SIDO CONDENADO POR DELITOS DE CONNOTACIÓN SEXUAL",
+        "type": "Ley",
+        "number": "21733",
+        "status": "Vigente"
+      },
+      {
+        "id": "1220283",
+        "title": "MODIFICA LA LEY N° 18.290, DE TRÁNSITO, CON EL OBJETO DE FACULTAR AL MINISTERIO DE TRANSPORTES Y TELECOMUNICACIONES PARA AUTORIZAR ESTABLECIMIENTOS O TALLERES QUE REALICEN TRANSFORMACIÓN DE SISTEMAS DE PROPULSIÓN DE COMBUSTIÓN INTERNA A ELÉCTRICOS, Y OTRAS ADAPTACIONES, A VEHÍCULOS MOTORIZADOS EN USO",
+        "type": "Ley",
+        "number": "21793",
+        "status": "Vigente"
+      },
+      {
+        "id": "1195774",
+        "title": "MODIFICA LA LEY DE TRÁNSITO PARA PREVENIR LA VENTA DE VEHÍCULOS MOTORIZADOS ROBADOS Y SANCIONAR LAS CONDUCTAS QUE INDICA",
+        "type": "Ley",
+        "number": "21601",
+        "status": "Vigente"
+      }
+    ]
+  }
+}

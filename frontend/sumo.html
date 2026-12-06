@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemelo Digital de Movilidad Urbana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="/sumo.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Atlas de movilidad</h1>
+      </div>
+
+      <nav class="main-nav" aria-label="Secciones principales">
+        <button class="nav-tab active" data-view="inicio" id="tab-inicio" type="button">
+          <span>Inicio</span>
+        </button>
+        <button class="nav-tab" data-view="mapa" id="tab-mapa" type="button">
+          <span>Mapa</span>
+        </button>
+        <button class="nav-tab" data-view="estadisticas" id="tab-estadisticas" type="button">
+          <span>Estadísticas</span>
+        </button>
+        <button class="nav-tab" data-view="soporte" id="tab-soporte" type="button">
+          <span>Soporte</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =================================================================== -->
+    <!-- 01 · INICIO — PORTADA EDITORIAL ARQUITECTÓNICA                      -->
+    <!-- =================================================================== -->
+    <section class="view-panel active" id="view-inicio">
+      <section class="atlas-cover" aria-labelledby="atlas-headline">
+        <div class="atlas-spread">
+          <div class="atlas-story">
+            <h2 id="atlas-headline"><span id="atlas-city">Talca</span>,<em id="atlas-clock">19:30.</em></h2>
+            <p id="atlas-question">¿Se puede despejar Varoli sin llevar el taco a 8 Sur?</p>
+            <p id="atlas-measure" aria-live="polite">Cargando la simulación…</p>
+            <button class="btn-arch-solid" id="btn-go-mapa" type="button" disabled>
+              Explorar el cruce <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <figure class="atlas-figure">
+            <div class="atlas-sheet">
+              <svg id="atlas-map" viewBox="0 0 660 416" role="img" aria-labelledby="atlas-map-title atlas-map-desc">
+                <title id="atlas-map-title">Red vial del sector</title>
+                <desc id="atlas-map-desc">Cargando las calles y el tránsito simulado.</desc>
+                <g class="atlas-roads" aria-hidden="true">
+                  <path data-roads="local"></path><path data-roads="major"></path><path data-roads="corridor"></path>
+                </g>
+                <path id="atlas-slow" aria-hidden="true"></path>
+                <g id="atlas-labels" aria-hidden="true"></g>
+                <g class="atlas-north" transform="translate(627 31)" aria-hidden="true">
+                  <path d="M0 0l-4 14 4-3 4 3z"></path><text y="30" text-anchor="middle">N</text>
+                </g>
+              </svg>
+              <span id="atlas-map-status" role="status">Cargando cartografía…</span>
+            </div>
+            <figcaption><span class="atlas-key">Vehículos a menos de 5 km/h</span>
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="atlas-times">
+          <div class="atlas-picker" role="group" aria-labelledby="atlas-time-label">
+            <span id="atlas-time-label">Explorar por hora</span>
+            <button type="button" data-atlas-minute="480" aria-pressed="false">08:00</button>
+            <button type="button" data-atlas-minute="780" aria-pressed="false">13:00</button>
+            <button type="button" data-atlas-minute="1170" aria-pressed="true">19:30</button>
+          </div>
+          <span class="atlas-source">Línea base · SUMO</span>
+        </div>
+      </section>
+
+      <details class="atlas-details">
+        <summary>Escenarios de simulación <span id="home-slots-summary"></span></summary>
+        <div class="slots-grid" id="home-slots-grid"></div>
+      </details>
+
+      <details class="atlas-details">
+        <summary>Datos y metodología</summary>
+
+      <footer class="editorial-colophon">
+        <div class="colophon-grid">
+          <div class="colophon-col">
+            <span>Marco institucional y concesión</span>
+            <strong id="home-institutions">Cargando...</strong>
+          </div>
+          <div class="colophon-col">
+            <span>Levantamiento cartográfico</span>
+            <strong id="home-captured-date">Cargando...</strong>
+          </div>
+          <div class="colophon-col">
+            <span>Infraestructura modelada</span>
+            <strong id="home-infra">Cargando...</strong>
+          </div>
+          <div class="colophon-col">
+            <span>Respaldo legal (Ley Chile)</span>
+            <div class="colophon-inline">
+              <strong id="home-stat-laws">—</strong>
+              <button class="btn-arch-link" id="btn-home-legal-all" type="button">Ver detalle ↗</button>
+            </div>
+          </div>
+        </div>
+        <div class="colophon-notes">
+          <div id="home-methodology-note"></div>
+          <div class="legal-pills-row" id="home-legal-list"></div>
+        </div>
+      </footer>
+      </details>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 02 · MAPA — ESTUDIO CARTOGRÁFICO 2D / 3D                            -->
+    <!-- =================================================================== -->
+    <section class="view-panel" id="view-mapa">
+      <section class="studio-dock">
+        <div class="dock-row">
+          <div class="dock-group">
+            <div class="seg-group" role="group" aria-label="Comparativa rápida de los 4 apartados">
+              <button class="seg-btn active" id="btn-cmp-sin" data-cmp="sin_algoritmo" type="button">Sin algoritmo (24h vs Máx.)</button>
+              <button class="seg-btn" id="btn-cmp-con" data-cmp="con_algoritmo" type="button">Con algoritmo (24h vs Máx.)</button>
+              <button class="seg-btn" id="btn-cmp-diario" data-cmp="diario_vs" type="button">Diario 24h (Sin vs Con)</button>
+              <button class="seg-btn" id="btn-cmp-maximo" data-cmp="maximo_vs" type="button">Máximo (Sin vs Con)</button>
+            </div>
+            <span class="schedule-pill" id="map-schedule-pill">Cargando horario...</span>
+          </div>
+
+          <div class="dock-group">
+            <div class="seg-group" role="group" aria-label="Dimensión del mapa">
+              <button class="seg-btn active" id="btn-dim-2d" type="button">2D</button>
+              <button class="seg-btn" id="btn-dim-3d" type="button">3D</button>
+            </div>
+
+            <button class="btn-toggle active" id="btn-toggle-tls" type="button" title="Mostrar semáforos reales de SUMO cambiando en vivo">
+              <span class="tls-dot"></span>
+              <span>Semáforos</span>
+            </button>
+
+            <button class="btn-toggle active" id="btn-toggle-atmo" type="button" title="Iluminación sutil día / atardecer / noche con faros según la hora">
+              <span>Atmósfera 24h</span>
+            </button>
+
+            <button class="btn-toggle btn-hotspot active" id="btn-toggle-hotspot" type="button" title="Mostrar u ocultar el radar en el punto con más tráfico">
+              <span class="hotspot-dot"></span>
+              <span>Foco radar</span>
+            </button>
+
+            <div class="seg-group" role="group" aria-label="Modo de vista">
+              <button class="seg-btn active" id="btn-mode-split" type="button">Dos mapas</button>
+              <button class="seg-btn" id="btn-mode-single" type="button">Mapa único</button>
+            </div>
+
+            <div class="seg-group" role="group" aria-label="Color de vehículos">
+              <button class="seg-btn active" id="btn-color-speed" type="button">Por congestión</button>
+              <button class="seg-btn" id="btn-color-type" type="button">Por vehículo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-row dock-playback">
+          <div class="toolbar-left">
+            <button class="btn-clean" id="btn-play" type="button">
+              <svg id="svg-play" width="11" height="11" viewBox="0 0 14 14" fill="currentColor">
+                <rect x="2.5" y="2" width="3" height="10" rx="0.5"></rect>
+                <rect x="8.5" y="2" width="3" height="10" rx="0.5"></rect>
+              </svg>
+              <span id="lbl-play">Pausar</span>
+            </button>
+            <button class="btn-clean" id="btn-speed" type="button">2x</button>
+            <div class="clock-box" title="Hora real del día (ciclo 00:00 a 24:00)">
+              <span class="clock-mono" id="clock-wall">--:-- hrs</span>
+              <span class="clock-elapsed" id="clock-elapsed">(00:00–24:00)</span>
+            </div>
+            <div class="scrubber-wrap">
+              <input type="range" id="time-slider" min="0" max="1440" step="1" value="460" aria-label="Hora del día simulada" />
+            </div>
+            <button class="btn-clean btn-jump-peak" id="btn-jump-peak" type="button" title="Saltar al momento y punto exacto de máximo tráfico detectado en las 24 horas">
+              Ir al momento máximo
+            </button>
+          </div>
+
+          <div class="toolbar-right" id="camera-presets-bar">
+            <span class="cam-prefix">Enfocar:</span>
+          </div>
+        </div>
+
+        <div class="timeline-24h-wrap" id="timeline-24h-wrap">
+          <div class="timeline-24h-stage">
+            <canvas id="timeline-24h-canvas" class="timeline-24h-canvas" title="Arrastra o haz clic en cualquier hora del día (00:00 a 24:00)"></canvas>
+            <div id="timeline-24h-tip" class="timeline-24h-tip"></div>
+          </div>
+          <div class="timeline-24h-caption" id="timeline-24h-caption">Curva de congestión 24 horas · Franja roja = momento de máximo tráfico detectado automáticamente</div>
+        </div>
+      </section>
+
+      <!-- Mapas interactivos sincronizados -->
+      <section class="maps-grid" id="maps-grid">
+        <article class="map-pane" id="pane-left">
+          <div class="pane-head">
+            <select id="sel-left" class="pane-select" aria-label="Escenario izquierdo"></select>
+            <span class="pane-live-pill" id="live-left">Cargando SUMO...</span>
+          </div>
+          <div class="map-stage">
+            <div id="map-left" class="map-container"></div>
+            <canvas id="canvas-left" class="vehicle-canvas"></canvas>
+            <div id="tip-left" class="hover-tip"></div>
+          </div>
+          <div class="pane-foot" id="foot-left"></div>
+        </article>
+
+        <article class="map-pane" id="pane-right">
+          <div class="pane-head">
+            <select id="sel-right" class="pane-select" aria-label="Escenario derecho"></select>
+            <span class="pane-live-pill" id="live-right">Cargando SUMO...</span>
+          </div>
+          <div class="map-stage">
+            <div id="map-right" class="map-container"></div>
+            <canvas id="canvas-right" class="vehicle-canvas"></canvas>
+            <div id="tip-right" class="hover-tip"></div>
+          </div>
+          <div class="pane-foot" id="foot-right"></div>
+        </article>
+      </section>
+
+      <div class="legend-bar">
+        <div class="legend-items" id="legend-items"></div>
+        <span class="legend-hint">Zoom y desplazamiento sincronizados · Rueda del mouse para acercar hasta pistas</span>
+      </div>
+
+      <section class="editorial-section">
+        <div class="editorial-sec-head">
+          <div>
+            <span class="sec-index">MÉTRICAS MEDIDAS POR ECLIPSE SUMO</span>
+            <h2 class="sec-serif-title">Comparativa del par activo</h2>
+          </div>
+          <span class="sec-mono-meta" id="kpi-meta">tripinfo.xml · summary.xml · queue.xml</span>
+        </div>
+        <div class="table-frame">
+          <div class="table-scroll">
+            <table class="data-table" id="sumo-kpi-table"></table>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 03 · ESTADÍSTICAS — INFORME EDITORIAL Y EXPORTACIÓN                 -->
+    <!-- =================================================================== -->
+    <section class="view-panel" id="view-estadisticas">
+      <div class="print-report-header">
+        <h1 id="print-report-title">Reporte Estadístico de Movilidad Urbana</h1>
+        <p id="print-report-meta"></p>
+      </div>
+
+      <div class="editorial-page-head no-print">
+        <div>
+          <span class="sec-index">03 / ANALÍTICA TERRITORIAL Y EXPORTACIÓN</span>
+          <h2 class="page-serif-title" id="stats-title">Estadísticas de la ciudad</h2>
+          <p class="page-lead" id="stats-subtitle">Indicadores consolidados de los 4 apartados de simulación y marco normativo vigente.</p>
+        </div>
+        <div class="export-actions">
+          <button class="btn-arch-outline" id="btn-export-csv" type="button">Exportar CSV</button>
+          <button class="btn-arch-outline" id="btn-export-excel" type="button">Exportar Excel (.xls)</button>
+          <button class="btn-arch-solid" id="btn-export-pdf" type="button">Exportar PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-cards-grid" id="stats-kpi-cards"></div>
+
+      <section class="editorial-section">
+        <div class="editorial-sec-head">
+          <div>
+            <span class="sec-index">SERIE TEMPORAL 24H</span>
+            <h2 class="sec-serif-title">Evolución de la jornada (00:00 – 24:00 hrs)</h2>
+            <span class="sec-mono-meta" id="chart-meta">Franja sombreada = máximo tráfico detectado automáticamente</span>
+          </div>
+          <div class="seg-group no-print" role="group" aria-label="Métrica del gráfico">
+            <button class="seg-btn active" data-metric="halting" id="btn-metric-halting" type="button">Vehículos detenidos</button>
+            <button class="seg-btn" data-metric="spd" id="btn-metric-spd" type="button">Velocidad red (km/h)</button>
+            <button class="seg-btn" data-metric="running" id="btn-metric-running" type="button">Vehículos circulando</button>
+          </div>
+        </div>
+        <div class="chart-sheet">
+          <div class="chart-wrap">
+            <canvas id="stats-chart" class="chart-canvas"></canvas>
+            <img id="stats-chart-print-img" class="print-only-img" alt="Gráfico de evolución temporal" />
+          </div>
+          <div class="chart-legend" id="stats-chart-legend"></div>
+        </div>
+      </section>
+
+      <section class="editorial-section">
+        <div class="editorial-sec-head">
+          <div>
+            <span class="sec-index">CONSOLIDADO OFICIAL</span>
+            <h2 class="sec-serif-title">Resumen de los 4 escenarios</h2>
+          </div>
+          <span class="sec-mono-meta" id="stats-table-meta">Indicadores directos de Eclipse SUMO</span>
+        </div>
+        <div class="table-frame">
+          <div class="table-scroll">
+            <table class="data-table" id="stats-all-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-section">
+        <div class="editorial-sec-head">
+          <div>
+            <span class="sec-index">NORMATIVA CHILENA VIGENTE</span>
+            <h2 class="sec-serif-title">Marco legal y concesión (Croma · Ley Chile)</h2>
+          </div>
+          <span class="sec-mono-meta" id="croma-meta">Caché local verificada</span>
+        </div>
+        <div class="legal-sheet" id="croma-legal-list">
+          Cargando marco normativo...
+        </div>
+      </section>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 04 · SOPORTE — OPERACIÓN Y DIAGNÓSTICO                              -->
+    <!-- =================================================================== -->
+    <section class="view-panel" id="view-soporte">
+      <div class="editorial-page-head">
+        <div>
+          <span class="sec-index">04 / OPERACIÓN Y TRAZABILIDAD</span>
+          <h2 class="page-serif-title">Soporte técnico y diagnóstico</h2>
+          <p class="page-lead">Orden exacto de ejecución de scripts, conexión del algoritmo del equipo y estado en vivo.</p>
+        </div>
+        <button class="btn-arch-outline" id="btn-refresh-system" type="button">Recargar datos y manifiesto</button>
+      </div>
+
+      <div class="support-grid">
+        <section class="editorial-section">
+          <div class="editorial-sec-head">
+            <div>
+              <span class="sec-index">FLUJO DE TRABAJO</span>
+              <h2 class="sec-serif-title">Orden de ejecución</h2>
+            </div>
+          </div>
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-item-head">
+                <span class="step-num">01</span>
+                <h3>Exportar el día base de 24h sin algoritmo</h3>
+              </div>
+              <p>Solo necesario si cambia la red o la demanda. Simula el día completo de 24h y extrae automáticamente el tramo de máximo tráfico en <code>sumo_sim/exports/</code>.</p>
+              <div class="cmd-block">exportar_sumo_a_web.bat</div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-item-head">
+                <span class="step-num">02</span>
+                <h3>Iniciar el servidor web local</h3>
+              </div>
+              <p>Levanta la plataforma en <code>http://127.0.0.1:8000</code>. Mantén esta ventana abierta mientras revisan la web.</p>
+              <div class="cmd-block">iniciar_visor_web.bat</div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-item-head">
+                <span class="step-num">03</span>
+                <h3>Conectar y ejecutar el algoritmo del equipo</h3>
+              </div>
+              <p>Implementen la lógica en <code>sumo_sim/plantilla_algoritmo_equipo.py</code> dentro de <code>mi_algoritmo_paso(...)</code>. Una sola corrida de 24h genera automáticamente <strong>Diario con algoritmo</strong> y su <strong>Máximo tráfico del día</strong>.</p>
+              <div class="cmd-block">python sumo_sim/plantilla_algoritmo_equipo.py</div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-item-head">
+                <span class="step-num">04</span>
+                <h3>Abrir Eclipse SUMO en escritorio (opcional)</h3>
+              </div>
+              <p>Para inspeccionar fases de semáforos y pistas directamente en SUMO-GUI.</p>
+              <div class="cmd-block" id="support-gui-cmd">sumo-gui -c &lt;archivo.sumocfg&gt;</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="editorial-section">
+          <div class="editorial-sec-head">
+            <div>
+              <span class="sec-index">TELEMETRÍA EN VIVO</span>
+              <h2 class="sec-serif-title">Diagnóstico del sistema</h2>
+            </div>
+          </div>
+          <div class="diag-list" id="support-diagnostics">
+            <div class="diag-row"><span>Estado del servidor</span><strong>Verificando...</strong></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="editorial-section">
+        <div class="editorial-sec-head">
+          <div>
+            <span class="sec-index">PREGUNTAS FRECUENTES</span>
+            <h2 class="sec-serif-title">Trazabilidad y alcance</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Qué día y qué horarios representan los datos mostrados?</summary>
+            <p id="faq-dates-answer">Cargando información de fechas y horarios...</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Por qué los apartados "Con algoritmo" aparecen reservados?</summary>
+            <p>Se dejaron deliberadamente reservados sin ningún método pre-cargado para que el equipo conecte su propio algoritmo en <code>sumo_sim/plantilla_algoritmo_equipo.py</code>. Con una sola ejecución (<code>python sumo_sim/plantilla_algoritmo_equipo.py</code>) se simulará el día completo de 24 horas con su algoritmo y el sistema detectará automáticamente el momento de mayor tránsito de ese mismo día.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo funciona la exportación a Excel y PDF?</summary>
+            <p>Desde la pestaña <strong>Estadísticas</strong>, el botón <strong>Exportar Excel (.xls)</strong> descarga un libro con los 4 escenarios, las series temporales de 24 horas y el marco normativo. El botón <strong>Exportar PDF</strong> genera una vista optimizada de reporte con el gráfico incluido para guardar directamente como PDF.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿El código está preparado para aplicarse a otra ciudad o sector en el futuro?</summary>
+            <p>Sí. Toda la arquitectura (servidor, exportador SUMO, semáforos, plantilla TraCI e interfaz web) es universal y lee coordenadas, cámaras, polígonos de monitoreo, perfiles horarios y archivos desde <code>config/city_profile.json</code>, sin depender de nombres fijos en el código.</p>
+          </details>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="/atlas.js"></script>
+  <script src="/sumo.js"></script>
+</body>
+</html>
